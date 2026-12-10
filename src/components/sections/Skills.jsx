@@ -41,7 +41,6 @@ export function Skills({ theme }) {
   const prefersReduced = useReducedMotion();
   const canvasRef = useRef(null);
   const [activeCategory, setActiveCategory] = useState(null);
-  const [hoveredNodeLabel, setHoveredNodeLabel] = useState(null);
   const activeCatRef = useRef(null);
 
   useEffect(() => {
@@ -164,6 +163,7 @@ export function Skills({ theme }) {
       const hit = findNodeAt(pos.x, pos.y);
       if (hit) {
         dragNode = hit;
+        dragNode.pinned = true;
         canvas.setPointerCapture(e.pointerId);
       }
     };
@@ -171,8 +171,14 @@ export function Skills({ theme }) {
     const onPointerMove = (e) => {
       const pos = getPos(e);
       if (dragNode) {
-        dragNode.x = Math.min(width - 28, Math.max(28, pos.x));
-        dragNode.y = Math.min(height - 24, Math.max(24, pos.y));
+        const clampedX = Math.min(width - 42, Math.max(42, pos.x));
+        const clampedY = Math.min(height - 28, Math.max(36, pos.y));
+        dragNode.x = clampedX;
+        dragNode.y = clampedY;
+        dragNode.targetX = clampedX;
+        dragNode.targetY = clampedY;
+        dragNode.nx = clampedX / (width || 1);
+        dragNode.ny = clampedY / (height || 1);
         dragNode.vx = 0;
         dragNode.vy = 0;
         return;
@@ -182,12 +188,17 @@ export function Skills({ theme }) {
       if (hit !== hoveredNode) {
         hoveredNode = hit;
         setActiveCategory(hit ? hit.category : null);
-        setHoveredNodeLabel(hit ? hit.fullLabel : null);
       }
     };
 
     const onPointerUp = (e) => {
       if (dragNode) {
+        dragNode.targetX = dragNode.x;
+        dragNode.targetY = dragNode.y;
+        dragNode.nx = dragNode.x / (width || 1);
+        dragNode.ny = dragNode.y / (height || 1);
+        dragNode.vx = 0;
+        dragNode.vy = 0;
         try {
           canvas.releasePointerCapture(e.pointerId);
         } catch {
@@ -201,7 +212,6 @@ export function Skills({ theme }) {
       if (!dragNode) {
         hoveredNode = null;
         setActiveCategory(null);
-        setHoveredNodeLabel(null);
       }
     };
 
@@ -218,7 +228,7 @@ export function Skills({ theme }) {
         // Force-directed tick: repulsion + spring to edge hub + gentle anchor
         for (let i = 0; i < simNodes.length; i++) {
           const a = simNodes[i];
-          if (a === dragNode) continue;
+          if (a === dragNode || a.pinned) continue;
 
           // Anchor pull so layout stays balanced
           a.vx += (a.targetX - a.x) * 0.015;
@@ -235,11 +245,11 @@ export function Skills({ theme }) {
               const force = ((minSep - dist) / minSep) * 0.55;
               const fx = (dx / dist) * force;
               const fy = (dy / dist) * force;
-              if (a !== dragNode) {
+              if (a !== dragNode && !a.pinned) {
                 a.vx += fx;
                 a.vy += fy;
               }
-              if (b !== dragNode) {
+              if (b !== dragNode && !b.pinned) {
                 b.vx -= fx;
                 b.vy -= fy;
               }
@@ -257,18 +267,18 @@ export function Skills({ theme }) {
           const dist = Math.hypot(dx, dy) || 1;
           const rest = Math.min(width, height) * 0.16;
           const pull = (dist - rest) * 0.008;
-          if (u !== dragNode) {
+          if (u !== dragNode && !u.pinned) {
             u.vx += (dx / dist) * pull;
             u.vy += (dy / dist) * pull;
           }
-          if (v !== dragNode) {
+          if (v !== dragNode && !v.pinned) {
             v.vx -= (dx / dist) * pull;
             v.vy -= (dy / dist) * pull;
           }
         }
 
         for (const n of simNodes) {
-          if (n === dragNode) continue;
+          if (n === dragNode || n.pinned) continue;
           n.vx *= 0.86;
           n.vy *= 0.86;
           n.x = Math.min(width - 42, Math.max(42, n.x + n.vx));
@@ -379,17 +389,6 @@ export function Skills({ theme }) {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55 }}
           >
-            <div className="skills-graph-hud" aria-hidden="true">
-              <span className="skills-hud-pill">
-                {hoveredNodeLabel
-                  ? `node: ${hoveredNodeLabel}`
-                  : activeCategory
-                  ? `group: ${activeCategory}`
-                  : "hover or drag nodes"}
-              </span>
-              <span className="skills-hud-pill">{skills.length} clusters</span>
-            </div>
-
             <canvas
               ref={canvasRef}
               className="skills-canvas"

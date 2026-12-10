@@ -4,6 +4,7 @@ import { portfolio } from "../../data/portfolio";
 import { SectionHeader } from "../ui/SectionHeader";
 import { MagneticButton } from "../ui/MagneticButton";
 import {
+  CheckIcon,
   CodeIcon,
   ExternalLinkIcon,
   GitHubIcon,
@@ -19,6 +20,19 @@ export function Contact() {
   const [focusedField, setFocusedField] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const hasEndpoint = Boolean(import.meta.env.VITE_FORMSPREE_ENDPOINT);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -35,12 +49,12 @@ export function Contact() {
           body: JSON.stringify(form),
         });
       } catch {
-        // Fallback still opens mailto below if needed
+        // Fallback opens mailto below if request fails
       }
     } else {
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${form.name}`);
+      const subject = encodeURIComponent(`Message from ${form.name}`);
       const body = encodeURIComponent(
-        `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+        `From: ${form.name} (${form.email})\n\n${form.message}`
       );
       window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
     }
@@ -59,7 +73,7 @@ export function Contact() {
           lineStart={282}
           fnName="contact()"
           title="Get In Touch"
-          subtitle="Send a message via the runtime terminal or reach out directly."
+          subtitle="Write a message below or copy my email directly — happy to connect."
         />
 
         <div className="contact-grid">
@@ -76,20 +90,43 @@ export function Contact() {
                 <span />
                 <span />
               </div>
-              <span>stdin://send_message</span>
+              <span>message://{personal.name}</span>
+            </div>
+
+            <div className="terminal-recipient-bar">
+              <span className="terminal-recipient-label">
+                <span>To:</span>
+                <strong>{personal.email}</strong>
+              </span>
+              <button
+                type="button"
+                className={`contact-copy-btn ${copiedEmail ? "is-copied" : ""}`}
+                onClick={handleCopyEmail}
+                data-cursor="copy"
+              >
+                {copiedEmail ? (
+                  <>
+                    <CheckIcon size={12} />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <span>Copy Email</span>
+                )}
+              </button>
             </div>
 
             <form className="terminal-form" onSubmit={handleSubmit}>
               <div className={`terminal-field ${focusedField === "name" ? "is-focused" : ""}`}>
                 <label className="terminal-label" htmlFor="contact-name">
-                  <span className="terminal-prompt-arrow">&gt;</span> <span>name:</span>
+                  <span className="terminal-prompt-arrow">&gt;</span>{" "}
+                  <span>Your Name:</span>
                 </label>
                 <input
                   id="contact-name"
                   type="text"
                   required
                   className="terminal-input"
-                  placeholder="Your name"
+                  placeholder="Enter your name"
                   value={form.name}
                   onFocus={() => setFocusedField("name")}
                   onBlur={() => setFocusedField(null)}
@@ -99,7 +136,8 @@ export function Contact() {
 
               <div className={`terminal-field ${focusedField === "email" ? "is-focused" : ""}`}>
                 <label className="terminal-label" htmlFor="contact-email">
-                  <span className="terminal-prompt-arrow">&gt;</span> <span>email:</span>
+                  <span className="terminal-prompt-arrow">&gt;</span>{" "}
+                  <span>Your Email (so I can reply):</span>
                 </label>
                 <input
                   id="contact-email"
@@ -116,13 +154,14 @@ export function Contact() {
 
               <div className={`terminal-field ${focusedField === "message" ? "is-focused" : ""}`}>
                 <label className="terminal-label" htmlFor="contact-message">
-                  <span className="terminal-prompt-arrow">&gt;</span> <span>message:</span>
+                  <span className="terminal-prompt-arrow">&gt;</span>{" "}
+                  <span>Message:</span>
                 </label>
                 <textarea
                   id="contact-message"
                   required
                   className="terminal-textarea"
-                  placeholder="Write your message..."
+                  placeholder="Write your message for Sachin..."
                   value={form.message}
                   onFocus={() => setFocusedField("message")}
                   onBlur={() => setFocusedField(null)}
@@ -131,9 +170,12 @@ export function Contact() {
               </div>
 
               <div className="terminal-submit-row">
-                <div className="terminal-cursor-hint" aria-hidden="true">
-                  <span>awaiting input</span>
-                  <span className="hero-caret" />
+                <div className="terminal-cursor-hint">
+                  <span>
+                    {hasEndpoint
+                      ? "Sends directly to inbox"
+                      : "Opens your mail app pre-filled"}
+                  </span>
                 </div>
 
                 <MagneticButton
@@ -142,7 +184,7 @@ export function Contact() {
                   cursorLabel="send"
                   disabled={sending}
                 >
-                  <span>{sending ? "Executing..." : "Run send()"}</span>
+                  <span>{sending ? "Sending..." : "Send Message →"}</span>
                 </MagneticButton>
               </div>
 
@@ -150,7 +192,7 @@ export function Contact() {
                 <div className="terminal-output" role="status">
                   <span>Process exited with code 0 ✓</span>
                   <span style={{ opacity: 0.8, fontSize: "0.76rem" }}>
-                    Message dispatched to {personal.email}
+                    Prepared message to {personal.email}
                   </span>
                 </div>
               )}
@@ -165,32 +207,50 @@ export function Contact() {
             transition={{ duration: 0.55, delay: 0.08 }}
           >
             <div className="contact-direct-card">
-              <div className="contact-profiles-title">Direct Channels</div>
+              <div className="contact-profiles-title">Direct Contact</div>
 
               {personal.email && (
-                <a
-                  href={`mailto:${personal.email}`}
-                  className="contact-direct-item"
-                  data-cursor="mail"
-                >
-                  <span className="contact-direct-icon" aria-hidden="true">
-                    <MailIcon size={17} />
-                  </span>
-                  <span>{personal.email}</span>
-                </a>
+                <div className="contact-direct-row">
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="contact-direct-link"
+                    data-cursor="mail"
+                  >
+                    <span className="contact-direct-icon" aria-hidden="true">
+                      <MailIcon size={17} />
+                    </span>
+                    <span className="contact-direct-meta">
+                      <span className="contact-direct-label">Email</span>
+                      <span className="contact-direct-value">{personal.email}</span>
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    className={`contact-copy-btn ${copiedEmail ? "is-copied" : ""}`}
+                    onClick={handleCopyEmail}
+                    data-cursor="copy"
+                  >
+                    {copiedEmail ? "Copied" : "Copy"}
+                  </button>
+                </div>
               )}
 
               {personal.phone && (
-                <a
-                  href={`tel:${personal.phone.replace(/\s+/g, "")}`}
-                  className="contact-direct-item"
-                  data-cursor="call"
-                >
-                  <span className="contact-direct-icon" aria-hidden="true">
-                    <PhoneIcon size={17} />
-                  </span>
-                  <span>{personal.phone}</span>
-                </a>
+                <div className="contact-direct-row">
+                  <a
+                    href={`tel:${personal.phone.replace(/\s+/g, "")}`}
+                    className="contact-direct-link"
+                    data-cursor="call"
+                  >
+                    <span className="contact-direct-icon" aria-hidden="true">
+                      <PhoneIcon size={17} />
+                    </span>
+                    <span className="contact-direct-meta">
+                      <span className="contact-direct-label">Phone</span>
+                      <span className="contact-direct-value">{personal.phone}</span>
+                    </span>
+                  </a>
+                </div>
               )}
             </div>
 
