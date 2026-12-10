@@ -31,7 +31,7 @@
 
 .monogram-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(34, 211, 238, 0.4);
+  border-color: rgba(255, 255, 255, 0.35);
   box-shadow: var(--shadow-glow-cyan);
 }
 
@@ -48,14 +48,14 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1.5px dashed rgba(34, 211, 238, 0.45);
+  border: 1.5px dashed rgba(255, 255, 255, 0.45);
   animation: spinOrbit 14s linear infinite;
 }
 
 .monogram-ring--inner {
   inset: 8px;
   border-style: solid;
-  border-color: rgba(167, 139, 250, 0.4) transparent rgba(163, 230, 53, 0.4) transparent;
+  border-color: rgba(255, 255, 255, 0.35) transparent rgba(161, 161, 170, 0.35) transparent;
   animation: spinOrbitReverse 9s linear infinite;
 }
 

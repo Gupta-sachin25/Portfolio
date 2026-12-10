@@ -16,17 +16,17 @@ function ProjectCoverSvg({ id }) {
       <svg viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="bg-re" x1="0" y1="0" x2="600" y2="220" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#0E1525" />
-            <stop offset="1" stopColor="#16122B" />
+            <stop stopColor="#08080B" />
+            <stop offset="1" stopColor="#101015" />
           </linearGradient>
           <linearGradient id="stroke-re" x1="60" y1="30" x2="540" y2="190" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#22D3EE" />
-            <stop offset="0.5" stopColor="#A78BFA" />
-            <stop offset="1" stopColor="#A3E635" />
+            <stop stopColor="#FFFFFF" />
+            <stop offset="0.5" stopColor="#D4D4D8" />
+            <stop offset="1" stopColor="#71717A" />
           </linearGradient>
         </defs>
         <rect width="600" height="220" fill="url(#bg-re)" />
-        <g opacity="0.16" stroke="#22D3EE" strokeWidth="1">
+        <g opacity="0.14" stroke="#FFFFFF" strokeWidth="1">
           <path d="M0 55H600M0 110H600M0 165H600" />
           <path d="M120 0V220M240 0V220M360 0V220M480 0V220" />
         </g>
@@ -34,18 +34,18 @@ function ProjectCoverSvg({ id }) {
           points="300,32 390,72 390,148 300,188 210,148 210,72"
           stroke="url(#stroke-re)"
           strokeWidth="2"
-          fill="rgba(34,211,238,0.06)"
+          fill="rgba(255,255,255,0.04)"
         />
         <polygon
           points="300,56 362,84 362,136 300,164 238,136 238,84"
-          stroke="#A78BFA"
-          strokeOpacity="0.65"
+          stroke="#D4D4D8"
+          strokeOpacity="0.55"
           strokeWidth="1.5"
-          fill="rgba(167,139,250,0.08)"
+          fill="rgba(255,255,255,0.05)"
         />
-        <circle cx="300" cy="110" r="18" className="svg-pulse-node" fill="#22D3EE" fillOpacity="0.22" stroke="#22D3EE" strokeWidth="2" />
-        <circle cx="110" cy="70" r="6" className="svg-pulse-node" fill="#22D3EE" />
-        <circle cx="490" cy="150" r="6" className="svg-pulse-node" fill="#A3E635" />
+        <circle cx="300" cy="110" r="18" className="svg-pulse-node" fill="#FFFFFF" fillOpacity="0.16" stroke="#FFFFFF" strokeWidth="2" />
+        <circle cx="110" cy="70" r="6" className="svg-pulse-node" fill="#FFFFFF" />
+        <circle cx="490" cy="150" r="6" className="svg-pulse-node" fill="#D4D4D8" />
         <path d="M116 70H210M390 150H484" className="svg-flow-line" stroke="url(#stroke-re)" strokeWidth="1.5" strokeDasharray="4 4" />
       </svg>
     );
@@ -55,13 +55,13 @@ function ProjectCoverSvg({ id }) {
     <svg viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
         <linearGradient id="bg-ks" x1="0" y1="0" x2="600" y2="220" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#141122" />
-          <stop offset="1" stopColor="#121A20" />
+          <stop stopColor="#09090C" />
+          <stop offset="1" stopColor="#121217" />
         </linearGradient>
         <linearGradient id="wave-ks" x1="0" y1="110" x2="600" y2="110" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#A78BFA" />
-          <stop offset="0.5" stopColor="#22D3EE" />
-          <stop offset="1" stopColor="#FBBF24" />
+          <stop stopColor="#A1A1AA" />
+          <stop offset="0.5" stopColor="#FFFFFF" />
+          <stop offset="1" stopColor="#71717A" />
         </linearGradient>
       </defs>
       <rect width="600" height="220" fill="url(#bg-ks)" />
@@ -74,21 +74,21 @@ function ProjectCoverSvg({ id }) {
       />
       <path
         d="M0 165C110 120 190 190 300 135C410 80 480 175 600 125"
-        stroke="#A78BFA"
-        strokeOpacity="0.45"
+        stroke="#D4D4D8"
+        strokeOpacity="0.35"
         strokeWidth="1.5"
         fill="none"
       />
       <path
         d="M0 110C100 65 180 140 280 92C380 44 470 135 600 70"
-        stroke="#22D3EE"
-        strokeOpacity="0.4"
+        stroke="#FFFFFF"
+        strokeOpacity="0.32"
         strokeWidth="1.5"
         fill="none"
       />
-      <circle cx="260" cy="120" r="8" className="svg-pulse-node" fill="#22D3EE" />
-      <circle cx="300" cy="135" r="5" className="svg-pulse-node" fill="#FBBF24" />
-      <circle cx="430" cy="108" r="6" className="svg-pulse-node" fill="#A78BFA" />
+      <circle cx="260" cy="120" r="8" className="svg-pulse-node" fill="#FFFFFF" />
+      <circle cx="300" cy="135" r="5" className="svg-pulse-node" fill="#D4D4D8" />
+      <circle cx="430" cy="108" r="6" className="svg-pulse-node" fill="#FFFFFF" />
     </svg>
   );
 }

@@ -112,18 +112,19 @@ svg {
   top: 16px;
 }
 
-/* Pure CSS Faint Grid + Subtle Noise Overlay */
+/* Pure CSS Faint Grid + White Spark Ambient + Subtle Noise Overlay */
 .bg-grid-layer {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 0;
   background-image:
+    radial-gradient(ellipse 65% 40% at 50% -5%, rgba(255, 255, 255, 0.065), transparent 70%),
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  mask-image: radial-gradient(ellipse 88% 78% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 35%, #000 35%, transparent 100%);
 }
 
 .bg-noise-layer {

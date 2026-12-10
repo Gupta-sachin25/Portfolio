@@ -11,18 +11,18 @@
   left: 0;
   right: 0;
   height: 50%;
-  background: #07070c;
-  border-color: rgba(34, 211, 238, 0.25);
+  background: #040406;
+  border-color: rgba(255, 255, 255, 0.18);
 }
 
 .boot-half--top {
   top: 0;
-  border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .boot-half--bottom {
   bottom: 0;
-  border-top: 1px solid rgba(167, 139, 250, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .boot-terminal-wrap {
@@ -37,10 +37,10 @@
 
 .boot-terminal {
   width: min(580px, 100%);
-  background: rgba(12, 12, 19, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(9, 9, 12, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-md);
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 40px -12px rgba(34, 211, 238, 0.28);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.82), 0 0 42px -12px rgba(255, 255, 255, 0.22);
   overflow: hidden;
   font-family: var(--font-mono);
 }
@@ -86,9 +86,9 @@
 }
 
 .boot-skip:hover {
-  color: var(--cyan);
-  border-color: var(--cyan);
-  background: rgba(34, 211, 238, 0.08);
+  color: #ffffff;
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .boot-body {

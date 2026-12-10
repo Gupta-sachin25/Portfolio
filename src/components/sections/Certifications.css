@@ -29,7 +29,7 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(251, 191, 36, 0.09),
+    rgba(255, 255, 255, 0.09),
     transparent
   );
   transform: rotate(24deg) translateX(-140%);
@@ -43,7 +43,7 @@
 
 .cert-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(251, 191, 36, 0.45);
+  border-color: rgba(255, 255, 255, 0.34);
   box-shadow: var(--shadow-card);
 }
 
@@ -67,11 +67,11 @@
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: var(--amber-soft);
-  border: 1px solid rgba(251, 191, 36, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  color: var(--amber);
+  color: var(--text-primary);
   white-space: nowrap;
   transition: transform 0.25s var(--ease-out-expo);
 }

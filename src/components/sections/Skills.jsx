@@ -7,24 +7,24 @@ import "./Skills.css";
 
 const ACCENT_HEX = {
   dark: {
-    cyan: "#22D3EE",
-    violet: "#A78BFA",
-    lime: "#A3E635",
-    amber: "#FBBF24",
-    text: "#F4F4F8",
-    muted: "#94A3B8",
-    surface: "#12121A",
+    cyan: "#FFFFFF",
+    violet: "#D4D4D8",
+    lime: "#E4E4E7",
+    amber: "#A1A1AA",
+    text: "#FAFAFA",
+    muted: "#A1A1AA",
+    surface: "#0D0D11",
     edge: "rgba(255, 255, 255, 0.14)",
   },
   light: {
-    cyan: "#0891B2",
-    violet: "#7C3AED",
-    lime: "#4D7C0F",
-    amber: "#D97706",
-    text: "#0F172A",
-    muted: "#475569",
+    cyan: "#09090B",
+    violet: "#3F3F46",
+    lime: "#18181B",
+    amber: "#52525B",
+    text: "#09090B",
+    muted: "#52525B",
     surface: "#FFFFFF",
-    edge: "rgba(15, 23, 42, 0.14)",
+    edge: "rgba(9, 9, 11, 0.14)",
   },
 };
 

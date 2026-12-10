@@ -22,7 +22,7 @@
   height: 34px;
   margin: -17px 0 0 -17px;
   border-radius: 9999px;
-  border: 1.5px solid rgba(34, 211, 238, 0.55);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
   background: transparent;
   display: flex;
   align-items: center;
@@ -40,7 +40,7 @@
   width: 66px;
   height: 66px;
   margin: -33px 0 0 -33px;
-  background: rgba(34, 211, 238, 0.14);
+  background: rgba(255, 255, 255, 0.12);
   border-color: var(--cyan);
   backdrop-filter: blur(4px);
 }
@@ -61,7 +61,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #0a0a0f;
+  color: var(--bg);
   white-space: nowrap;
 }
 

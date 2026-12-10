@@ -134,19 +134,19 @@ function BfsParticleGraph({ theme }) {
     }
 
     const isLight = theme === "light";
-    const baseNode = isLight ? [0.28, 0.34, 0.45] : [0.36, 0.42, 0.56];
+    const baseNode = isLight ? [0.46, 0.46, 0.52] : [0.28, 0.28, 0.32];
     const hopColors = isLight
       ? [
-          [0.03, 0.57, 0.7],   // hop 0 cyan
-          [0.49, 0.23, 0.93],  // hop 1 violet
-          [0.3, 0.49, 0.06],   // hop 2 lime
-          [0.85, 0.47, 0.02],  // hop 3 amber
+          [0.04, 0.04, 0.06],  // hop 0 obsidian spark
+          [0.18, 0.18, 0.22],  // hop 1 charcoal
+          [0.32, 0.32, 0.36],  // hop 2 slate
+          [0.44, 0.44, 0.5],   // hop 3 dim ash
         ]
       : [
-          [0.13, 0.83, 0.93],  // hop 0 cyan
-          [0.65, 0.55, 0.98],  // hop 1 violet
-          [0.64, 0.9, 0.21],   // hop 2 lime
-          [0.98, 0.75, 0.14],  // hop 3 amber
+          [1.0, 1.0, 1.0],     // hop 0 pure white spark
+          [0.86, 0.87, 0.91],  // hop 1 platinum spark
+          [0.64, 0.65, 0.7],   // hop 2 silver
+          [0.44, 0.45, 0.5],   // hop 3 cool ash
         ];
 
     const pointAttr = pointsRef.current?.geometry?.attributes?.color;
@@ -158,11 +158,12 @@ function BfsParticleGraph({ theme }) {
         depthsRef.current[i] += (target - depthsRef.current[i]) * Math.min(1, delta * 8);
         const hop = Math.round(depthsRef.current[i]);
         const c = hop >= 0 && hop <= 3 ? hopColors[hop] : baseNode;
-        const blend = hop <= 3 ? 1 - hop * 0.16 : 0.28;
+        const sparkle = !isLight ? Math.max(0, Math.sin(t * 2.4 + i * 1.9)) * 0.26 : 0;
+        const blend = hop <= 3 ? 1 - hop * 0.14 : 0.26 + sparkle;
 
-        pointAttr.array[i * 3] = baseNode[0] + (c[0] - baseNode[0]) * blend;
-        pointAttr.array[i * 3 + 1] = baseNode[1] + (c[1] - baseNode[1]) * blend;
-        pointAttr.array[i * 3 + 2] = baseNode[2] + (c[2] - baseNode[2]) * blend;
+        pointAttr.array[i * 3] = baseNode[0] + (c[0] - baseNode[0]) * blend + sparkle * 0.45;
+        pointAttr.array[i * 3 + 1] = baseNode[1] + (c[1] - baseNode[1]) * blend + sparkle * 0.45;
+        pointAttr.array[i * 3 + 2] = baseNode[2] + (c[2] - baseNode[2]) * blend + sparkle * 0.48;
       }
       pointAttr.needsUpdate = true;
     }
@@ -173,7 +174,7 @@ function BfsParticleGraph({ theme }) {
         const minHop = Math.min(depthsRef.current[a], depthsRef.current[b]);
         const hop = Math.round(minHop);
         const c = hop >= 0 && hop <= 3 ? hopColors[hop] : baseNode;
-        const strength = hop <= 3 ? 0.95 - hop * 0.2 : 0.16;
+        const strength = hop <= 3 ? 0.96 - hop * 0.2 : 0.14;
 
         for (let end = 0; end < 2; end++) {
           const offset = idx * 6 + end * 3;
