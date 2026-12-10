@@ -51,6 +51,32 @@ function ProjectCoverSvg({ id }) {
     );
   }
 
+  if (id === "portfolio") {
+    return (
+      <svg viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="bg-pf" x1="0" y1="0" x2="600" y2="220" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#070B14" />
+            <stop offset="1" stopColor="#120E1E" />
+          </linearGradient>
+          <linearGradient id="ring-pf" x1="180" y1="30" x2="420" y2="190" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#38BDF8" />
+            <stop offset="0.5" stopColor="#818CF8" />
+            <stop offset="1" stopColor="#34D399" />
+          </linearGradient>
+        </defs>
+        <rect width="600" height="220" fill="url(#bg-pf)" />
+        <circle cx="300" cy="110" r="78" stroke="url(#ring-pf)" strokeWidth="1.8" strokeDasharray="6 6" className="svg-flow-line" />
+        <circle cx="300" cy="110" r="52" stroke="#34D399" strokeOpacity="0.6" strokeWidth="1.6" />
+        <circle cx="300" cy="110" r="24" fill="#818CF8" fillOpacity="0.2" stroke="#38BDF8" strokeWidth="2" className="svg-pulse-node" />
+        <circle cx="222" cy="110" r="6" className="svg-pulse-node" fill="#38BDF8" />
+        <circle cx="378" cy="110" r="6" className="svg-pulse-node" fill="#34D399" />
+        <circle cx="300" cy="32" r="5" className="svg-pulse-node" fill="#FBBF24" />
+        <path d="M120 110H222M378 110H480" className="svg-flow-line" stroke="url(#ring-pf)" strokeWidth="1.6" strokeDasharray="4 4" />
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 600 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <defs>
