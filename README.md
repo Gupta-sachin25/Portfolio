@@ -38,8 +38,10 @@ To update the downloadable resume PDF, replace:
 
 - `public/sachin_gupta_resume.pdf`
 
-### Optional: Formspree Contact Form
-By default, submitting the `contact()` terminal form opens the visitor's mail client (`mailto:`) and prints `Process exited with code 0 ✓`. To send submissions directly via Formspree, set:
+### Contact Form Delivery
+By default, submitting the `contact()` terminal form sends directly to `personal.email` via [FormSubmit](https://formsubmit.co/) (`https://formsubmit.co/ajax/<email>`) and prints `Process exited with code 0 ✓`. On the very first submission, FormSubmit sends a one-time activation email to `sachgupta2509@gmail.com` — click **Activate Form** once to receive all future messages directly in your inbox.
+
+Optionally, to use Formspree instead, set:
 
 ```bash
 VITE_FORMSPREE_ENDPOINT=https://formspree.io/f/your-form-id

@@ -18,11 +18,9 @@ export function Contact() {
   const { personal } = portfolio;
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [focusedField, setFocusedField] = useState(null);
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState({ state: "idle", note: "" });
   const [sending, setSending] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  const hasEndpoint = Boolean(import.meta.env.VITE_FORMSPREE_ENDPOINT);
 
   const handleCopyEmail = async () => {
     try {
@@ -39,29 +37,53 @@ export function Contact() {
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) return;
 
     setSending(true);
-    const endpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+    setStatus({ state: "idle", note: "" });
+    const endpoint =
+      import.meta.env.VITE_FORMSPREE_ENDPOINT ||
+      `https://formsubmit.co/ajax/${encodeURIComponent(personal.email)}`;
 
-    if (endpoint) {
-      try {
-        await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(form),
-        });
-      } catch {
-        // Fallback opens mailto below if request fails
+    try {
+      const payload = import.meta.env.VITE_FORMSPREE_ENDPOINT
+        ? form
+        : {
+            name: form.name,
+            email: form.email,
+            _replyto: form.email,
+            _subject: `Portfolio Message from ${form.name}`,
+            message: form.message,
+            _captcha: "false",
+          };
+
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        throw new Error(data.message || "Failed to send message");
       }
-    } else {
-      const subject = encodeURIComponent(`Message from ${form.name}`);
-      const body = encodeURIComponent(
-        `From: ${form.name} (${form.email})\n\n${form.message}`
-      );
-      window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
-    }
 
-    setSending(false);
-    setSubmitted(true);
-    setForm({ name: "", email: "", message: "" });
+      const needsActivation =
+        typeof data.message === "string" &&
+        data.message.toLowerCase().includes("activation");
+
+      setStatus({
+        state: "success",
+        note: needsActivation
+          ? `One-time activation email sent to ${personal.email}. Open it and click Activate so messages arrive directly.`
+          : `Delivered directly to ${personal.email}.`,
+      });
+      setForm({ name: "", email: "", message: "" });
+    } catch {
+      setStatus({
+        state: "error",
+        note: `Could not reach mail relay right now. Please email ${personal.email} directly.`,
+      });
+    } finally {
+      setSending(false);
+    }
   };
 
   const profileList = Object.entries(personal.links);
@@ -171,11 +193,7 @@ export function Contact() {
 
               <div className="terminal-submit-row">
                 <div className="terminal-cursor-hint">
-                  <span>
-                    {hasEndpoint
-                      ? "Sends directly to inbox"
-                      : "Opens your mail app pre-filled"}
-                  </span>
+                  <span>Sends directly to {personal.email}</span>
                 </div>
 
                 <MagneticButton
@@ -188,12 +206,17 @@ export function Contact() {
                 </MagneticButton>
               </div>
 
-              {submitted && (
+              {status.state === "success" && (
                 <div className="terminal-output" role="status">
                   <span>Process exited with code 0 ✓</span>
-                  <span style={{ opacity: 0.8, fontSize: "0.76rem" }}>
-                    Prepared message to {personal.email}
-                  </span>
+                  <span style={{ opacity: 0.85, fontSize: "0.76rem" }}>{status.note}</span>
+                </div>
+              )}
+
+              {status.state === "error" && (
+                <div className="terminal-output terminal-output--error" role="alert">
+                  <span>Process exited with code 1</span>
+                  <span style={{ opacity: 0.9, fontSize: "0.76rem" }}>{status.note}</span>
                 </div>
               )}
             </form>

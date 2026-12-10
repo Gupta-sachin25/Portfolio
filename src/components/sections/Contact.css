@@ -199,6 +199,12 @@
   gap: 4px;
 }
 
+.terminal-output--error {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #fca5a5;
+}
+
 .contact-info-panel {
   display: flex;
   flex-direction: column;
