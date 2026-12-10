@@ -2,7 +2,7 @@ export const portfolio = {
   meta: {
     siteTitle: "Sachin Gupta — CSE Undergrad, Competitive Programmer & Full-Stack Developer",
     siteDescription:
-      "Portfolio of Sachin Gupta — B.Tech CSE at IIIT Jabalpur, ICPC Regionalist (AIR 483), LeetCode Knight, Codeforces Specialist, and Full-Stack Developer.",
+      "Portfolio of Sachin Gupta — B.Tech CSE at IIIT Jabalpur, ICPC AIR 483 (Qualified for Chennai & Kanpur Regionals), LeetCode Knight, Codeforces Specialist, and Full-Stack Developer.",
     executableName: "sachin_gupta",
     resumeUrl: "/sachin_gupta_resume.pdf",
   },
@@ -52,7 +52,7 @@ export const portfolio = {
   about: {
     lines: [
       "Computer Science and Engineering undergraduate at IIIT Jabalpur (Aug 2024 – Apr 2028) with a 7.9 CPI.",
-      "Competitive programmer: LeetCode Knight (500+ solved), Codeforces Specialist (450+ solved), CodeChef 3-Star, and ICPC Regionalist (AIR 483).",
+      "Competitive programmer: LeetCode Knight (550+ solved), Codeforces Specialist (450+ solved), CodeChef 3-Star, and ICPC AIR 483 (qualified for Chennai and Kanpur Regionals).",
       "Full-stack developer building web applications with React.js, Node.js, Express.js, PostgreSQL, Prisma, Gemini AI, and MongoDB.",
       "Core Member and Programming Mentor at BitByte (Coding Society), guiding 20+ students in DSA and competitive programming.",
     ],
@@ -91,11 +91,11 @@ export const portfolio = {
       platform: "LeetCode",
       handle: "gupta_sachin25",
       rank: "Knight",
-      metricValue: 500,
+      metricValue: 550,
       metricSuffix: "+",
       metricLabel: "Problems Solved",
       summary:
-        "Solved 500+ problems and reached Knight rank through consistent participation in rated contests.",
+        "Solved 550+ problems and reached Knight rank through consistent participation in rated contests.",
       url: "https://leetcode.com/u/gupta_sachin25/",
       accent: "amber",
     },
