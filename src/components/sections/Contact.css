@@ -10,11 +10,25 @@
 }
 
 .terminal-form-card {
+  position: relative;
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-card);
   overflow: hidden;
+}
+
+.terminal-form-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cyan), var(--lime), var(--amber), var(--coral), var(--cyan));
+  background-size: 200% 100%;
+  animation: gradientSlide 5s linear infinite;
+  z-index: 2;
 }
 
 .terminal-bar {

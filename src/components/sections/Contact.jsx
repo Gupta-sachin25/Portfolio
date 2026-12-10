@@ -103,7 +103,7 @@ export function Contact() {
             className="terminal-form-card"
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: false, amount: "some" }}
             transition={{ duration: 0.55 }}
           >
             <div className="terminal-bar">
@@ -226,7 +226,7 @@ export function Contact() {
             className="contact-info-panel"
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: false, amount: "some" }}
             transition={{ duration: 0.55, delay: 0.08 }}
           >
             <div className="contact-direct-card">

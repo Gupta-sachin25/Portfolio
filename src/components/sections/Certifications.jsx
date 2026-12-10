@@ -25,7 +25,7 @@ export function Certifications() {
               className="cert-card"
               initial={{ opacity: 0, scale: 0.94, y: 20 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: false, amount: "some" }}
               transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
             >
               <div>

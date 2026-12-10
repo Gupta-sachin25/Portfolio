@@ -7,24 +7,26 @@ import "./Skills.css";
 
 const ACCENT_HEX = {
   dark: {
-    cyan: "#FFFFFF",
-    violet: "#D4D4D8",
-    lime: "#E4E4E7",
-    amber: "#A1A1AA",
-    text: "#FAFAFA",
-    muted: "#A1A1AA",
-    surface: "#0D0D11",
-    edge: "rgba(255, 255, 255, 0.14)",
+    cyan: "#38BDF8",
+    violet: "#818CF8",
+    lime: "#34D399",
+    amber: "#FBBF24",
+    coral: "#FB7185",
+    text: "#FFFFFF",
+    muted: "#94A3B8",
+    surface: "#0D0D14",
+    edge: "rgba(255, 255, 255, 0.16)",
   },
   light: {
-    cyan: "#09090B",
-    violet: "#3F3F46",
-    lime: "#18181B",
-    amber: "#52525B",
-    text: "#09090B",
-    muted: "#52525B",
+    cyan: "#0284C7",
+    violet: "#4F46E5",
+    lime: "#059669",
+    amber: "#D97706",
+    coral: "#E11D48",
+    text: "#0F172A",
+    muted: "#475569",
     surface: "#FFFFFF",
-    edge: "rgba(9, 9, 11, 0.14)",
+    edge: "rgba(15, 23, 42, 0.18)",
   },
 };
 
@@ -309,14 +311,24 @@ export function Skills({ theme }) {
         ctx.stroke();
 
         if (!prefersReduced && isGroupActive) {
-          const speed = currentActive ? 1.35 : 0.65;
+          const speed = currentActive ? 1.45 : 0.85;
           const t = (timeAcc * speed + eIdx * 0.19) % 1;
           const px = u.x + (v.x - u.x) * t;
           const py = u.y + (v.y - u.y) * t;
+          const pktColor = palette[accent] || palette.cyan;
+
+          // Soft outer spark halo
           ctx.beginPath();
-          ctx.arc(px, py, currentActive ? 2.6 : 1.8, 0, Math.PI * 2);
-          ctx.fillStyle = palette[accent] || palette.cyan;
-          ctx.globalAlpha = currentActive ? 0.95 : 0.48;
+          ctx.arc(px, py, currentActive ? 7.5 : 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = pktColor;
+          ctx.globalAlpha = currentActive ? 0.28 : 0.18;
+          ctx.fill();
+
+          // Bright traveling packet core
+          ctx.beginPath();
+          ctx.arc(px, py, currentActive ? 3.5 : 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = pktColor;
+          ctx.globalAlpha = currentActive ? 1 : 0.82;
           ctx.fill();
         }
       });

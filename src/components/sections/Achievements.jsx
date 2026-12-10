@@ -87,7 +87,7 @@ export function Achievements() {
                 custom={idx}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: false, amount: "some" }}
                 variants={cardVariants}
               >
                 <div>
@@ -138,7 +138,7 @@ export function Achievements() {
                 custom={idx}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: false, amount: "some" }}
                 variants={cardVariants}
               >
                 <div>

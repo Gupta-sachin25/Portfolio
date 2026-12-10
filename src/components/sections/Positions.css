@@ -5,10 +5,12 @@
 }
 
 .position-card {
+  position: relative;
   padding: var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--violet);
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -16,10 +18,18 @@
     box-shadow var(--transition-med);
 }
 
+.position-card:nth-child(2) {
+  border-top-color: var(--lime);
+}
+
 .position-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.34);
+  border-color: var(--violet);
   box-shadow: var(--shadow-card);
+}
+
+.position-card:nth-child(2):hover {
+  border-color: var(--lime);
 }
 
 .position-head {
@@ -43,8 +53,8 @@
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   background: var(--violet-soft);
-  color: var(--text-primary);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--violet);
+  border: 1px solid var(--violet);
   white-space: nowrap;
 }
 

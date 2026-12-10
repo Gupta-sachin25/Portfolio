@@ -27,7 +27,7 @@
 }
 
 .timeline-item:hover {
-  border-color: rgba(255, 255, 255, 0.32);
+  border-color: var(--cyan);
   transform: translateX(4px);
 }
 
@@ -40,7 +40,7 @@
   border-radius: 50%;
   background: var(--bg);
   border: 2.5px solid var(--cyan);
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.42);
+  box-shadow: 0 0 14px var(--cyan);
 }
 
 .timeline-node::after {
@@ -48,8 +48,8 @@
   position: absolute;
   inset: -6px;
   border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.4);
-  animation: nodeRipple 2.8s ease-out infinite;
+  border: 1.8px solid var(--lime);
+  animation: nodeRipple 2.4s ease-out infinite;
 }
 
 @keyframes nodeRipple {
@@ -112,12 +112,12 @@
 .edu-score-pill {
   padding: 5px 12px;
   border-radius: var(--radius-pill);
-  background: var(--cyan-soft);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: var(--lime-soft);
+  border: 1px solid var(--lime);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--lime);
 }
 
 .edu-highlight {

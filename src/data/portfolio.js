@@ -238,7 +238,7 @@ export const portfolio = {
     },
     {
       category: "Core Concepts",
-      accent: "cyan",
+      accent: "coral",
       items: [
         "Data Structures and Algorithms (DSA)",
         "System Design",

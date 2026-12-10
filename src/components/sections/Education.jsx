@@ -35,6 +35,13 @@ export function Education() {
             preserveAspectRatio="none"
             aria-hidden="true"
           >
+            <defs>
+              <linearGradient id="edu-line-grad" x1="0" y1="0" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#38BDF8" />
+                <stop offset="0.5" stopColor="#34D399" />
+                <stop offset="1" stopColor="#FBBF24" />
+              </linearGradient>
+            </defs>
             <line
               x1="2"
               y1="0"
@@ -48,8 +55,8 @@ export function Education() {
               y1="0"
               x2="2"
               y2="400"
-              stroke="var(--cyan)"
-              strokeWidth="2.5"
+              stroke="url(#edu-line-grad)"
+              strokeWidth="3"
               style={{ pathLength: prefersReduced ? 1 : pathLength }}
             />
           </svg>
@@ -60,7 +67,7 @@ export function Education() {
               className="timeline-item"
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: -20, y: 12 }}
               whileInView={{ opacity: 1, x: 0, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: false, amount: "some" }}
               transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
               <span className="timeline-node" aria-hidden="true" />
