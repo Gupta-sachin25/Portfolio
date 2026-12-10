@@ -211,7 +211,9 @@ export function Skills({ theme }) {
     canvas.addEventListener("pointerleave", onPointerLeave);
 
     let rafId;
+    let timeAcc = 0;
     const step = () => {
+      timeAcc += 0.014;
       if (!prefersReduced) {
         // Force-directed tick: repulsion + spring to edge hub + gentle anchor
         for (let i = 0; i < simNodes.length; i++) {
@@ -281,21 +283,33 @@ export function Skills({ theme }) {
 
       const currentActive = activeCatRef.current;
 
-      // Edges
-      for (const [uId, vId, cat, accent] of graphSeed.edges) {
+      // Edges + animated signal packets
+      graphSeed.edges.forEach(([uId, vId, cat, accent], eIdx) => {
         const u = nodeMap.get(uId);
         const v = nodeMap.get(vId);
-        if (!u || !v) continue;
+        if (!u || !v) return;
         const isGroupActive = !currentActive || currentActive === cat;
 
         ctx.beginPath();
         ctx.moveTo(u.x, u.y);
         ctx.lineTo(v.x, v.y);
         ctx.strokeStyle = isGroupActive && currentActive ? palette[accent] : palette.edge;
-        ctx.globalAlpha = currentActive ? (isGroupActive ? 0.65 : 0.12) : 0.7;
+        ctx.globalAlpha = currentActive ? (isGroupActive ? 0.68 : 0.12) : 0.72;
         ctx.lineWidth = isGroupActive && currentActive ? 1.6 : 1;
         ctx.stroke();
-      }
+
+        if (!prefersReduced && isGroupActive) {
+          const speed = currentActive ? 1.35 : 0.65;
+          const t = (timeAcc * speed + eIdx * 0.19) % 1;
+          const px = u.x + (v.x - u.x) * t;
+          const py = u.y + (v.y - u.y) * t;
+          ctx.beginPath();
+          ctx.arc(px, py, currentActive ? 2.6 : 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = palette[accent] || palette.cyan;
+          ctx.globalAlpha = currentActive ? 0.95 : 0.48;
+          ctx.fill();
+        }
+      });
 
       // Nodes
       for (const n of simNodes) {
@@ -385,17 +399,21 @@ export function Skills({ theme }) {
           </motion.div>
 
           <div className="skills-sidebar">
-            {skills.map((group) => {
+            {skills.map((group, gIdx) => {
               const isHighlighted = activeCategory === group.category;
               const isDimmed = activeCategory && activeCategory !== group.category;
               const dotColor = `var(--${group.accent})`;
 
               return (
-                <div
+                <motion.div
                   key={group.category}
                   className={`skills-group-card ${isHighlighted ? "is-highlighted" : ""} ${
                     isDimmed ? "is-dimmed" : ""
                   }`}
+                  initial={prefersReduced ? false : { opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: gIdx * 0.07, ease: [0.16, 1, 0.3, 1] }}
                   onMouseEnter={() => setActiveCategory(group.category)}
                   onMouseLeave={() => setActiveCategory(null)}
                 >
@@ -421,7 +439,7 @@ export function Skills({ theme }) {
                       </span>
                     ))}
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>

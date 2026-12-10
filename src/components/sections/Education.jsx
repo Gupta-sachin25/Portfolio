@@ -58,10 +58,10 @@ export function Education() {
             <motion.article
               key={edu.institution}
               className="timeline-item"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: -20, y: 12 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, delay: idx * 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
               <span className="timeline-node" aria-hidden="true" />
               <div className="edu-header">

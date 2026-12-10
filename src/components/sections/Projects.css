@@ -95,6 +95,45 @@
   transform: scale(1.04);
 }
 
+.svg-flow-line {
+  animation: svgFlow 2.6s linear infinite;
+}
+
+.svg-pulse-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: svgPulse 2.4s ease-in-out infinite;
+}
+
+.svg-wave-flow {
+  stroke-dasharray: 280 28;
+  animation: svgWave 7s linear infinite;
+}
+
+@keyframes svgFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+@keyframes svgPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.32);
+    opacity: 1;
+  }
+}
+
+@keyframes svgWave {
+  to {
+    stroke-dashoffset: -308;
+  }
+}
+
 .project-cover-tag {
   position: absolute;
   top: 14px;

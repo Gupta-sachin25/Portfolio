@@ -3,6 +3,7 @@ import { motion, useInView } from "framer-motion";
 import { portfolio } from "../../data/portfolio";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { SectionHeader } from "../ui/SectionHeader";
+import { CheckIcon } from "../ui/Icons";
 import "./About.css";
 
 export function About() {
@@ -10,6 +11,17 @@ export function About() {
   const prefersReduced = useReducedMotion();
   const codeRef = useRef(null);
   const inView = useInView(codeRef, { once: true, amount: 0.2 });
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyConfig = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(about.codeStats, null, 2));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   const codeRows = useMemo(() => {
     const entries = Object.entries(about.codeStats);
@@ -123,6 +135,22 @@ export function About() {
                 <span />
               </div>
               <span>me.config.js</span>
+              <button
+                type="button"
+                className={`code-copy-btn ${copied ? "is-copied" : ""}`}
+                onClick={handleCopyConfig}
+                data-cursor="copy"
+                aria-label="Copy config JSON"
+              >
+                {copied ? (
+                  <>
+                    <CheckIcon size={12} />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <span>Copy JSON</span>
+                )}
+              </button>
             </div>
 
             <pre className="code-card-body">

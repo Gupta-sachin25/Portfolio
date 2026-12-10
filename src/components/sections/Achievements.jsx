@@ -46,13 +46,14 @@ function CountUp({ value, prefix = "", suffix = "" }) {
 }
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 28, scale: 0.96 },
   visible: (idx) => ({
     opacity: 1,
     y: 0,
+    scale: 1,
     transition: {
-      duration: 0.5,
-      delay: idx * 0.08,
+      duration: 0.55,
+      delay: idx * 0.1,
       ease: [0.16, 1, 0.3, 1],
     },
   }),

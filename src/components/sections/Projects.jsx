@@ -43,10 +43,10 @@ function ProjectCoverSvg({ id }) {
           strokeWidth="1.5"
           fill="rgba(167,139,250,0.08)"
         />
-        <circle cx="300" cy="110" r="18" fill="#22D3EE" fillOpacity="0.22" stroke="#22D3EE" strokeWidth="2" />
-        <circle cx="110" cy="70" r="6" fill="#22D3EE" />
-        <circle cx="490" cy="150" r="6" fill="#A3E635" />
-        <path d="M116 70H210M390 150H484" stroke="url(#stroke-re)" strokeWidth="1.5" strokeDasharray="4 4" />
+        <circle cx="300" cy="110" r="18" className="svg-pulse-node" fill="#22D3EE" fillOpacity="0.22" stroke="#22D3EE" strokeWidth="2" />
+        <circle cx="110" cy="70" r="6" className="svg-pulse-node" fill="#22D3EE" />
+        <circle cx="490" cy="150" r="6" className="svg-pulse-node" fill="#A3E635" />
+        <path d="M116 70H210M390 150H484" className="svg-flow-line" stroke="url(#stroke-re)" strokeWidth="1.5" strokeDasharray="4 4" />
       </svg>
     );
   }
@@ -67,6 +67,7 @@ function ProjectCoverSvg({ id }) {
       <rect width="600" height="220" fill="url(#bg-ks)" />
       <path
         d="M0 140C90 95 160 175 260 120C360 65 440 165 600 95"
+        className="svg-wave-flow"
         stroke="url(#wave-ks)"
         strokeWidth="2.2"
         fill="none"
@@ -85,9 +86,9 @@ function ProjectCoverSvg({ id }) {
         strokeWidth="1.5"
         fill="none"
       />
-      <circle cx="260" cy="120" r="8" fill="#22D3EE" />
-      <circle cx="300" cy="135" r="5" fill="#FBBF24" />
-      <circle cx="430" cy="108" r="6" fill="#A78BFA" />
+      <circle cx="260" cy="120" r="8" className="svg-pulse-node" fill="#22D3EE" />
+      <circle cx="300" cy="135" r="5" className="svg-pulse-node" fill="#FBBF24" />
+      <circle cx="430" cy="108" r="6" className="svg-pulse-node" fill="#A78BFA" />
     </svg>
   );
 }
@@ -332,8 +333,15 @@ export function Projects() {
                 )}
 
                 <ul className="project-modal-bullets">
-                  {selected.bullets.map((b) => (
-                    <li key={b}>{b}</li>
+                  {selected.bullets.map((b, bIdx) => (
+                    <motion.li
+                      key={b}
+                      initial={prefersReduced ? false : { opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.35, delay: 0.08 + bIdx * 0.06 }}
+                    >
+                      {b}
+                    </motion.li>
                   ))}
                 </ul>
 

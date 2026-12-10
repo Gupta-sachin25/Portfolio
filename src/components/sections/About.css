@@ -25,6 +25,14 @@
   background: var(--surface);
   border: 1px solid var(--border);
   width: fit-content;
+  transition: transform var(--transition-med), border-color var(--transition-med),
+    box-shadow var(--transition-med);
+}
+
+.monogram-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.4);
+  box-shadow: var(--shadow-glow-cyan);
 }
 
 .monogram-orbit {
@@ -161,6 +169,33 @@
 }
 .code-card-dots span:nth-child(3) {
   background: #a3e635;
+}
+
+.code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  transition: color var(--transition-fast), border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.code-copy-btn:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: var(--cyan-soft);
+}
+
+.code-copy-btn.is-copied {
+  color: var(--lime);
+  border-color: rgba(163, 230, 53, 0.45);
+  background: var(--lime-soft);
 }
 
 .code-card-body {

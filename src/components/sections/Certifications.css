@@ -5,6 +5,7 @@
 }
 
 .cert-card {
+  position: relative;
   padding: var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -13,14 +14,41 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-3);
+  overflow: hidden;
   transition: transform var(--transition-med), border-color var(--transition-med),
     box-shadow var(--transition-med);
 }
 
+.cert-card::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -60%;
+  width: 60%;
+  height: 320%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(251, 191, 36, 0.09),
+    transparent
+  );
+  transform: rotate(24deg) translateX(-140%);
+  transition: transform 0.75s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.cert-card:hover::after {
+  transform: rotate(24deg) translateX(340%);
+}
+
 .cert-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(251, 191, 36, 0.42);
+  transform: translateY(-4px);
+  border-color: rgba(251, 191, 36, 0.45);
   box-shadow: var(--shadow-card);
+}
+
+.cert-card:hover .cert-badge {
+  transform: scale(1.06);
 }
 
 .cert-top {
@@ -45,6 +73,7 @@
   font-weight: 600;
   color: var(--amber);
   white-space: nowrap;
+  transition: transform 0.25s var(--ease-out-expo);
 }
 
 .cert-desc {

@@ -70,9 +70,24 @@
   gap: 8px;
   font-size: 0.84rem;
   color: var(--cyan);
+  transition: color var(--transition-fast);
 }
 
-.terminal-label span {
+.terminal-field.is-focused .terminal-label {
+  color: var(--lime);
+}
+
+.terminal-field.is-focused .terminal-prompt-arrow {
+  display: inline-block;
+  transform: translateX(3px);
+  color: var(--lime);
+}
+
+.terminal-prompt-arrow {
+  transition: transform 0.2s var(--ease-out-expo), color 0.2s ease;
+}
+
+.terminal-label span:not(.terminal-prompt-arrow) {
   color: var(--text-secondary);
 }
 

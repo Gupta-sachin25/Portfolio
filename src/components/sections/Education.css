@@ -43,6 +43,26 @@
   box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
 }
 
+.timeline-node::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(34, 211, 238, 0.45);
+  animation: nodeRipple 2.8s ease-out infinite;
+}
+
+@keyframes nodeRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
 .edu-header {
   display: flex;
   align-items: flex-start;

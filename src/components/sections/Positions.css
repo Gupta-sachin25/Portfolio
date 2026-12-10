@@ -35,6 +35,9 @@
 }
 
 .position-period {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   padding: 4px 10px;
@@ -43,6 +46,15 @@
   color: var(--violet);
   border: 1px solid rgba(167, 139, 250, 0.25);
   white-space: nowrap;
+}
+
+.position-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 8px var(--lime);
+  animation: pulseDot 2s ease-in-out infinite;
 }
 
 .position-org {

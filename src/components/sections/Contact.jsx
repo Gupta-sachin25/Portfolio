@@ -16,6 +16,7 @@ import "./Contact.css";
 export function Contact() {
   const { personal } = portfolio;
   const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [focusedField, setFocusedField] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
 
@@ -79,9 +80,9 @@ export function Contact() {
             </div>
 
             <form className="terminal-form" onSubmit={handleSubmit}>
-              <div className="terminal-field">
+              <div className={`terminal-field ${focusedField === "name" ? "is-focused" : ""}`}>
                 <label className="terminal-label" htmlFor="contact-name">
-                  &gt; <span>name:</span>
+                  <span className="terminal-prompt-arrow">&gt;</span> <span>name:</span>
                 </label>
                 <input
                   id="contact-name"
@@ -90,13 +91,15 @@ export function Contact() {
                   className="terminal-input"
                   placeholder="Your name"
                   value={form.name}
+                  onFocus={() => setFocusedField("name")}
+                  onBlur={() => setFocusedField(null)}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                 />
               </div>
 
-              <div className="terminal-field">
+              <div className={`terminal-field ${focusedField === "email" ? "is-focused" : ""}`}>
                 <label className="terminal-label" htmlFor="contact-email">
-                  &gt; <span>email:</span>
+                  <span className="terminal-prompt-arrow">&gt;</span> <span>email:</span>
                 </label>
                 <input
                   id="contact-email"
@@ -105,13 +108,15 @@ export function Contact() {
                   className="terminal-input"
                   placeholder="you@example.com"
                   value={form.email}
+                  onFocus={() => setFocusedField("email")}
+                  onBlur={() => setFocusedField(null)}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                 />
               </div>
 
-              <div className="terminal-field">
+              <div className={`terminal-field ${focusedField === "message" ? "is-focused" : ""}`}>
                 <label className="terminal-label" htmlFor="contact-message">
-                  &gt; <span>message:</span>
+                  <span className="terminal-prompt-arrow">&gt;</span> <span>message:</span>
                 </label>
                 <textarea
                   id="contact-message"
@@ -119,6 +124,8 @@ export function Contact() {
                   className="terminal-textarea"
                   placeholder="Write your message..."
                   value={form.message}
+                  onFocus={() => setFocusedField("message")}
+                  onBlur={() => setFocusedField(null)}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                 />
               </div>
@@ -190,27 +197,34 @@ export function Contact() {
             <div className="contact-profiles-card">
               <div className="contact-profiles-title">Profiles</div>
               <div className="contact-magnetic-row">
-                {profileList.map(([key, item]) => (
-                  <MagneticButton
+                {profileList.map(([key, item], pIdx) => (
+                  <motion.div
                     key={key}
-                    as="a"
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="contact-mag-pill"
-                    cursorLabel="open"
-                    strength={0.25}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.35, delay: pIdx * 0.05 }}
                   >
-                    {key === "github" ? (
-                      <GitHubIcon size={15} />
-                    ) : key === "linkedin" ? (
-                      <LinkedInIcon size={15} />
-                    ) : (
-                      <CodeIcon size={15} />
-                    )}
-                    <span>{item.label}</span>
-                    <ExternalLinkIcon size={13} />
-                  </MagneticButton>
+                    <MagneticButton
+                      as="a"
+                      href={item.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="contact-mag-pill"
+                      cursorLabel="open"
+                      strength={0.25}
+                    >
+                      {key === "github" ? (
+                        <GitHubIcon size={15} />
+                      ) : key === "linkedin" ? (
+                        <LinkedInIcon size={15} />
+                      ) : (
+                        <CodeIcon size={15} />
+                      )}
+                      <span>{item.label}</span>
+                      <ExternalLinkIcon size={13} />
+                    </MagneticButton>
+                  </motion.div>
                 ))}
               </div>
             </div>

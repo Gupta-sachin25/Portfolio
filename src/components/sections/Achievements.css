@@ -40,9 +40,17 @@
 }
 
 .cp-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-5px);
   border-color: var(--border-hover);
   box-shadow: var(--shadow-card);
+}
+
+.cp-card:hover .cp-rank-badge {
+  transform: scale(1.06);
+}
+
+.cp-rank-badge {
+  transition: transform 0.25s var(--ease-out-expo);
 }
 
 .cp-card:hover::before {
@@ -153,14 +161,42 @@
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
+  overflow: hidden;
   transition: transform var(--transition-med), border-color var(--transition-med),
     box-shadow var(--transition-med);
 }
 
+.achievement-card::after {
+  content: "";
+  position: absolute;
+  top: -120%;
+  left: -60%;
+  width: 65%;
+  height: 320%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(163, 230, 53, 0.08),
+    transparent
+  );
+  transform: rotate(24deg) translateX(-140%);
+  transition: transform 0.75s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.achievement-card:hover::after {
+  transform: rotate(24deg) translateX(340%);
+}
+
 .achievement-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(163, 230, 53, 0.38);
+  transform: translateY(-5px);
+  border-color: rgba(163, 230, 53, 0.42);
   box-shadow: 0 20px 48px -22px rgba(163, 230, 53, 0.28);
+}
+
+.achievement-card:hover .achievement-icon {
+  transform: rotate(-8deg) scale(1.08);
+  box-shadow: 0 0 18px rgba(163, 230, 53, 0.35);
 }
 
 .achievement-top {
@@ -179,6 +215,7 @@
   background: var(--lime-soft);
   color: var(--lime);
   border: 1px solid rgba(163, 230, 53, 0.26);
+  transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease;
 }
 
 .achievement-scale {
