@@ -46,6 +46,11 @@ export const portfolio = {
         display: "codechef.com/users/gupta_sachin25",
         url: "https://www.codechef.com/users/gupta_sachin25",
       },
+      instagram: {
+        label: "Instagram",
+        display: "instagram.com/gupta_sachin25",
+        url: "https://www.instagram.com/gupta_sachin25/",
+      },
     },
   },
 

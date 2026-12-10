@@ -8,6 +8,7 @@ import {
   CodeIcon,
   ExternalLinkIcon,
   GitHubIcon,
+  InstagramIcon,
   LinkedInIcon,
   MailIcon,
   PhoneIcon,
@@ -21,12 +22,23 @@ export function Contact() {
   const [status, setStatus] = useState({ state: "idle", note: "" });
   const [sending, setSending] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(personal.email);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 1800);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(personal.phone);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 1800);
     } catch {
       // ignore clipboard errors
     }
@@ -273,6 +285,14 @@ export function Contact() {
                       <span className="contact-direct-value">{personal.phone}</span>
                     </span>
                   </a>
+                  <button
+                    type="button"
+                    className={`contact-copy-btn ${copiedPhone ? "is-copied" : ""}`}
+                    onClick={handleCopyPhone}
+                    data-cursor="copy"
+                  >
+                    {copiedPhone ? "Copied" : "Copy"}
+                  </button>
                 </div>
               )}
             </div>
@@ -301,6 +321,8 @@ export function Contact() {
                         <GitHubIcon size={15} />
                       ) : key === "linkedin" ? (
                         <LinkedInIcon size={15} />
+                      ) : key === "instagram" ? (
+                        <InstagramIcon size={15} />
                       ) : (
                         <CodeIcon size={15} />
                       )}
