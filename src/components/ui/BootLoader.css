@@ -1,0 +1,137 @@
+.boot-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+.boot-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: #07070c;
+  border-color: rgba(34, 211, 238, 0.25);
+}
+
+.boot-half--top {
+  top: 0;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+.boot-half--bottom {
+  bottom: 0;
+  border-top: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.boot-terminal-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  z-index: 2;
+}
+
+.boot-terminal {
+  width: min(580px, 100%);
+  background: rgba(12, 12, 19, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-md);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 40px -12px rgba(34, 211, 238, 0.28);
+  overflow: hidden;
+  font-family: var(--font-mono);
+}
+
+.boot-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.boot-dots {
+  display: flex;
+  gap: 7px;
+}
+
+.boot-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.boot-dots span:nth-child(1) {
+  background: #ef4444;
+}
+.boot-dots span:nth-child(2) {
+  background: #fbbf24;
+}
+.boot-dots span:nth-child(3) {
+  background: #a3e635;
+}
+
+.boot-skip {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.boot-skip:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(34, 211, 238, 0.08);
+}
+
+.boot-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: clamp(0.76rem, 1.8vw, 0.86rem);
+  color: #e2e8f0;
+}
+
+.boot-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 1.4em;
+  word-break: break-word;
+}
+
+.boot-prompt {
+  color: var(--cyan);
+  font-weight: 700;
+}
+
+.boot-ok {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+.boot-muted {
+  color: #94a3b8;
+}
+
+.boot-progress-track {
+  margin-top: 6px;
+  height: 3px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.boot-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--violet), var(--lime));
+}

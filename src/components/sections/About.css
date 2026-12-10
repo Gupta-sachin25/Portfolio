@@ -1,0 +1,237 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.86fr 1.24fr;
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+.about-grid > * {
+  min-width: 0;
+}
+
+.about-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Animated Initials Monogram */
+.monogram-card {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  width: fit-content;
+}
+
+.monogram-orbit {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.monogram-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(34, 211, 238, 0.45);
+  animation: spinOrbit 14s linear infinite;
+}
+
+.monogram-ring--inner {
+  inset: 8px;
+  border-style: solid;
+  border-color: rgba(167, 139, 250, 0.4) transparent rgba(163, 230, 53, 0.4) transparent;
+  animation: spinOrbitReverse 9s linear infinite;
+}
+
+@keyframes spinOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinOrbitReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.monogram-letters {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.monogram-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.monogram-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.monogram-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* Line-by-line mask reveal */
+.about-lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.about-line-mask {
+  overflow: hidden;
+}
+
+.about-line {
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--border);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.about-line:hover {
+  color: var(--text-primary);
+  border-left-color: var(--cyan);
+}
+
+/* Stats as Code Card */
+.code-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 390px;
+}
+
+.code-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.code-card-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.code-card-dots span {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--border-hover);
+}
+
+.code-card-dots span:nth-child(1) {
+  background: #ef4444;
+}
+.code-card-dots span:nth-child(2) {
+  background: #fbbf24;
+}
+.code-card-dots span:nth-child(3) {
+  background: #a3e635;
+}
+
+.code-card-body {
+  padding: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1.25vw, 0.92rem);
+  line-height: 1.85;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: hidden;
+  flex: 1;
+}
+
+.code-row {
+  display: flex;
+  gap: 18px;
+}
+
+.code-ln {
+  color: var(--text-muted);
+  opacity: 0.45;
+  user-select: none;
+  min-width: 22px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.tok-kw {
+  color: var(--violet);
+}
+
+.tok-var {
+  color: var(--cyan);
+}
+
+.tok-prop {
+  color: var(--text-primary);
+}
+
+.tok-str {
+  color: var(--lime);
+}
+
+.tok-num {
+  color: var(--amber);
+}
+
+.tok-punct {
+  color: var(--text-muted);
+}
+
+.code-typing-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 1.1em;
+  background: var(--cyan);
+  vertical-align: text-bottom;
+  margin-left: 4px;
+  animation: blinkCaret 1s steps(1) infinite;
+}
+
+@media (max-width: 960px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .monogram-card {
+    width: 100%;
+    padding: var(--space-3);
+  }
+}

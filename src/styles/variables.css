@@ -1,0 +1,91 @@
+:root {
+  /* Core Dark Theme */
+  --bg: #0a0a0f;
+  --bg-alt: #0e0e16;
+  --surface: #12121a;
+  --surface-elevated: #181824;
+  --surface-glass: rgba(18, 18, 26, 0.72);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.18);
+
+  /* Text */
+  --text-primary: #f4f4f8;
+  --text-secondary: #a1a1b5;
+  --text-muted: #6e6e84;
+
+  /* Syntax-Highlight Accents */
+  --cyan: #22d3ee;
+  --violet: #a78bfa;
+  --lime: #a3e635;
+  --amber: #fbbf24;
+
+  --cyan-soft: rgba(34, 211, 238, 0.12);
+  --violet-soft: rgba(167, 139, 250, 0.12);
+  --lime-soft: rgba(163, 230, 53, 0.12);
+  --amber-soft: rgba(251, 191, 36, 0.12);
+
+  /* Grid & Overlay */
+  --grid-line: rgba(255, 255, 255, 0.032);
+  --noise-opacity: 0.035;
+
+  /* Typography */
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* 8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+
+  /* Layout & Radii */
+  --container-max: 1180px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.65);
+  --shadow-glow-cyan: 0 0 36px -8px rgba(34, 211, 238, 0.35);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 180ms var(--ease-out-expo);
+  --transition-med: 320ms var(--ease-out-expo);
+}
+
+[data-theme="light"] {
+  --bg: #f6f7fb;
+  --bg-alt: #eef0f6;
+  --surface: #ffffff;
+  --surface-elevated: #f9fafc;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-hover: rgba(15, 23, 42, 0.2);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --cyan: #0891b2;
+  --violet: #7c3aed;
+  --lime: #4d7c0f;
+  --amber: #d97706;
+
+  --cyan-soft: rgba(8, 145, 178, 0.1);
+  --violet-soft: rgba(124, 58, 237, 0.1);
+  --lime-soft: rgba(77, 124, 15, 0.1);
+  --amber-soft: rgba(217, 119, 6, 0.1);
+
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --noise-opacity: 0.025;
+  --shadow-card: 0 20px 50px -24px rgba(15, 23, 42, 0.16);
+  --shadow-glow-cyan: 0 0 32px -8px rgba(8, 145, 178, 0.24);
+}

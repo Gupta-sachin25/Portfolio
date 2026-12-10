@@ -1,0 +1,96 @@
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { portfolio } from "../../data/portfolio";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { SectionHeader } from "../ui/SectionHeader";
+import "./Education.css";
+
+export function Education() {
+  const { education } = portfolio;
+  const prefersReduced = useReducedMotion();
+  const wrapRef = useRef(null);
+
+  const { scrollYProgress } = useScroll({
+    target: wrapRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
+
+  if (!education.length) return null;
+
+  return (
+    <section id="education" className="section-shell" aria-label="Education">
+      <div className="section-inner">
+        <SectionHeader
+          lineStart={210}
+          fnName="education()"
+          title="Education"
+          subtitle="Academic foundation in Computer Science and national entrance qualifiers."
+        />
+
+        <div ref={wrapRef} className="timeline-wrap">
+          <svg
+            className="timeline-svg"
+            viewBox="0 0 4 400"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <line
+              x1="2"
+              y1="0"
+              x2="2"
+              y2="400"
+              stroke="var(--border)"
+              strokeWidth="2"
+            />
+            <motion.line
+              x1="2"
+              y1="0"
+              x2="2"
+              y2="400"
+              stroke="var(--cyan)"
+              strokeWidth="2.5"
+              style={{ pathLength: prefersReduced ? 1 : pathLength }}
+            />
+          </svg>
+
+          {education.map((edu, idx) => (
+            <motion.article
+              key={edu.institution}
+              className="timeline-item"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.5, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="timeline-node" aria-hidden="true" />
+              <div className="edu-header">
+                <div>
+                  <h3 className="edu-institution">{edu.institution}</h3>
+                  <div className="edu-degree">{edu.degree}</div>
+                </div>
+                <div className="edu-meta-right">
+                  <span className="edu-period">{edu.period}</span>
+                  <span className="edu-location">{edu.location}</span>
+                </div>
+              </div>
+
+              <div className="edu-footer">
+                {edu.scoreValue && (
+                  <span className="edu-score-pill">
+                    {edu.scoreLabel}: {edu.scoreValue}
+                  </span>
+                )}
+                {edu.highlights?.map((h) => (
+                  <span key={h} className="edu-highlight">
+                    • {h}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
